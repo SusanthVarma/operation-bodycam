@@ -2,11 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Project BODYCAM</title>
 
 <style>
+
+:root{
+--bg:#f6f0e8;
+--card:rgba(255,255,255,0.18);
+--text:#2e2a26;
+--accent:#b89c7d;
+--shadow:rgba(0,0,0,.08);
+}
 
 *{
 margin:0;
@@ -16,20 +24,22 @@ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;
 }
 
 body{
+background:var(--bg);
 overflow-x:hidden;
-color:#111827;
-background:
-radial-gradient(circle at 15% 20%, rgba(255,182,193,.8), transparent 25%),
-radial-gradient(circle at 80% 20%, rgba(147,197,253,.8), transparent 30%),
-radial-gradient(circle at 50% 85%, rgba(196,181,253,.7), transparent 30%),
-#f8fafc;
-min-height:100vh;
+color:var(--text);
 }
 
-.bg-blur{
+body::before{
+content:"";
 position:fixed;
 inset:0;
-backdrop-filter:saturate(130%);
+
+background:
+radial-gradient(circle at 15% 20%, #f5d4c6 0%, transparent 25%),
+radial-gradient(circle at 85% 20%, #dcd1c3 0%, transparent 30%),
+radial-gradient(circle at 50% 90%, #f0d9bd 0%, transparent 30%);
+
+filter:blur(40px);
 z-index:-2;
 }
 
@@ -39,11 +49,33 @@ margin:auto;
 padding:40px 20px 100px;
 }
 
+.glass{
+background:var(--card);
+
+backdrop-filter:
+blur(30px)
+saturate(180%);
+
+-webkit-backdrop-filter:
+blur(30px)
+saturate(180%);
+
+border:1px solid rgba(255,255,255,.35);
+
+box-shadow:
+0 20px 60px var(--shadow),
+inset 0 1px 0 rgba(255,255,255,.6);
+
+border-radius:40px;
+}
+
 .hero{
-min-height:90vh;
+height:100vh;
+
 display:flex;
 align-items:center;
 justify-content:center;
+
 text-align:center;
 }
 
@@ -52,52 +84,67 @@ max-width:900px;
 }
 
 .hero h1{
+
 font-size:clamp(4rem,10vw,8rem);
+
 font-weight:800;
+
 letter-spacing:-6px;
+
 line-height:.9;
 }
 
 .gradient{
-background:linear-gradient(
+background:
+linear-gradient(
 135deg,
-#8b5cf6,
-#3b82f6,
-#ec4899
+#8f7456,
+#ceb08d,
+#9e8565
 );
+
 -webkit-background-clip:text;
 -webkit-text-fill-color:transparent;
 }
 
-.subtitle{
+.hero p{
+
 margin-top:30px;
+
 font-size:1.2rem;
+
 line-height:1.8;
-color:#475569;
+
+color:#5e5851;
+
+max-width:700px;
+
+margin-inline:auto;
 }
 
-.glass{
-background:rgba(255,255,255,.12);
-backdrop-filter:blur(40px) saturate(180%);
--webkit-backdrop-filter:blur(40px) saturate(180%);
+.badge{
+display:inline-flex;
+align-items:center;
+gap:10px;
 
-border:1px solid rgba(255,255,255,.35);
+margin-top:30px;
 
-box-shadow:
-0 30px 80px rgba(0,0,0,.08),
-inset 0 1px 0 rgba(255,255,255,.45);
+padding:15px 22px;
 
-border-radius:40px;
+background:rgba(255,255,255,.55);
+
+border-radius:999px;
+
+font-weight:600;
 }
 
-.goal-card{
+.fund-card{
 
 padding:40px;
-margin:auto;
-max-width:850px;
 
-transform:translateY(-60px);
+margin-top:-120px;
 
+text-align:center;
 }
 
 .amount{
@@ -105,117 +152,272 @@ font-size:4rem;
 font-weight:800;
 }
 
-.goal-text{
+.goal{
 margin-top:10px;
-color:#64748b;
+opacity:.7;
 }
 
 .progress{
-height:16px;
+
+height:18px;
+
 margin-top:30px;
-background:rgba(255,255,255,.3);
+
+background:rgba(255,255,255,.35);
+
 border-radius:999px;
+
 overflow:hidden;
 }
 
 .progress-fill{
-width:0%;
+
 height:100%;
+
+width:0%;
+
 background:
 linear-gradient(
 90deg,
-#8b5cf6,
-#3b82f6,
-#ec4899
+#c7ac8f,
+#e6ccb2
 );
-border-radius:999px;
 }
 
 .stats{
+
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+
+grid-template-columns:
+repeat(auto-fit,minmax(160px,1fr));
+
 gap:15px;
+
 margin-top:30px;
 }
 
 .stat{
 padding:20px;
-text-align:center;
 }
 
 .stat h3{
 font-size:2rem;
-margin-bottom:5px;
 }
 
 .section{
-margin-top:40px;
-padding:40px;
+padding:50px;
+margin-top:30px;
 }
-
-.section h2{
-font-size:2.2rem;
+.section-title{
+font-size:2.5rem;
+font-weight:700;
 margin-bottom:20px;
+letter-spacing:-1px;
 }
 
-.section p{
+.section-text{
+font-size:1.1rem;
 line-height:1.9;
-color:#374151;
-font-size:1.05rem;
+color:#5e5851;
+}
+
+.icon-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(220px,1fr));
+
+gap:20px;
+
+margin-top:30px;
+}
+
+.icon-card{
+
+padding:25px;
+
+cursor:pointer;
+
+transition:.35s ease;
+}
+
+.icon-card:hover{
+
+transform:
+translateY(-8px)
+scale(1.02);
+
+}
+
+.icon{
+
+font-size:2.7rem;
+
+margin-bottom:15px;
+}
+
+.expand-box{
+
+max-height:0;
+
+overflow:hidden;
+
+transition:
+max-height .5s ease,
+margin-top .5s ease;
+
+margin-top:0;
+}
+
+.expand-box.open{
+
+max-height:400px;
+
+margin-top:25px;
+}
+
+.status-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(250px,1fr));
+
+gap:20px;
+
+margin-top:30px;
+}
+
+.status-card{
+
+padding:25px;
+}
+
+.status-row{
+
+display:flex;
+
+justify-content:space-between;
+
+padding:12px 0;
+
+border-bottom:
+1px solid rgba(0,0,0,.08);
+}
+
+.online{
+color:#16a34a;
+font-weight:600;
+}
+
+.locked{
+color:#dc2626;
+font-weight:600;
+}
+
+.timeline{
+
+margin-top:25px;
+}
+
+.timeline-item{
+
+display:flex;
+
+align-items:center;
+
+gap:15px;
+
+padding:15px 0;
+}
+
+.dot{
+
+width:14px;
+height:14px;
+
+border-radius:50%;
+background:#b89c7d;
 }
 
 .qr-box{
+
 text-align:center;
+
 padding:50px;
 }
 
-.qr-placeholder{
+.qr-pedestal{
 
-width:250px;
-height:250px;
+display:inline-block;
 
-margin:auto;
-
-border-radius:30px;
+padding:25px;
 
 background:
-rgba(255,255,255,.2);
+rgba(255,255,255,.35);
 
-display:flex;
+border-radius:35px;
+
+box-shadow:
+0 20px 60px rgba(0,0,0,.08);
+}
+
+.fun-button{
+
+display:inline-flex;
+
 align-items:center;
-justify-content:center;
+gap:12px;
+
+padding:16px 24px;
+
+background:
+rgba(255,255,255,.45);
+
+border:none;
+
+border-radius:999px;
+
+cursor:pointer;
+
+font-size:1rem;
 
 font-weight:600;
-color:#64748b;
 
-border:
-2px dashed rgba(0,0,0,.15);
+margin-top:20px;
+
+transition:.3s ease;
+}
+
+.fun-button:hover{
+
+transform:
+translateY(-3px);
 
 }
 
 .footer{
+
 text-align:center;
-margin-top:60px;
-color:#64748b;
-padding-bottom:50px;
+
+padding:80px 20px;
+
+color:#6e655b;
 }
 
-.support-tag{
-display:inline-block;
-padding:14px 28px;
-border-radius:999px;
-background:rgba(255,255,255,.4);
-backdrop-filter:blur(20px);
+.signature{
+
+font-size:1.2rem;
+
 font-weight:600;
-margin-top:25px;
+
+margin-top:10px;
 }
 
 </style>
 </head>
-
 <body>
-
-<div class="bg-blur"></div>
 
 <div class="container">
 
@@ -224,29 +426,29 @@ margin-top:25px;
 <div class="hero-content">
 
 <h1>
-PROJECT<br>
+PROJECT
 <span class="gradient">BODYCAM</span>
 </h1>
 
-<p class="subtitle">
-A community-powered mission to unlock one of the most immersive gaming experiences available today.
+<p>
+A community-powered mission to unlock one of the most immersive gaming experiences available.
 </p>
 
-<div class="support-tag">
-🎮 Goal: ₹1500
+<div class="badge">
+🚀 Community Goal • ₹1500
 </div>
 
 </div>
 
 </section>
 
-<div class="glass goal-card">
+<div class="glass fund-card">
 
 <div class="amount">
 ₹0
 </div>
 
-<div class="goal-text">
+<div class="goal">
 Raised of ₹1500 Goal
 </div>
 
@@ -268,7 +470,7 @@ Raised of ₹1500 Goal
 
 <div class="glass stat">
 <h3>∞</h3>
-<p>Hope</p>
+<p>Optimism</p>
 </div>
 
 </div>
@@ -277,82 +479,234 @@ Raised of ₹1500 Goal
 
 <div class="glass section">
 
-<h2>🎥 What is BODYCAM?</h2>
+<h2 class="section-title">
+Explore the Mission
+</h2>
 
-<p>
-BODYCAM is a highly realistic first-person PC game designed to resemble footage recorded from a body-mounted camera.
-The game is known for its advanced lighting, realistic graphics and immersive visual style, making it one of the most visually impressive gaming experiences currently available.
+<div class="icon-grid">
+
+<div class="glass icon-card" onclick="toggleBodycam()">
+
+<div class="icon">🎮</div>
+
+<h3>What is BODYCAM?</h3>
+
+<p>Tap to discover</p>
+
+</div>
+
+<div class="glass icon-card">
+
+<div class="icon">🚀</div>
+
+<h3>Project Goal</h3>
+
+<p>Raise ₹1500</p>
+
+</div>
+
+<div class="glass icon-card">
+
+<div class="icon">💻</div>
+
+<h3>Ready to Play</h3>
+
+<p>Just missing one thing</p>
+
+</div>
+
+</div>
+
+<div id="bodycamInfo" class="expand-box">
+
+<div class="glass section" style="margin-top:30px;">
+
+<h2>🎥 About BODYCAM</h2>
+
+<p class="section-text">
+BODYCAM is a highly realistic first-person PC game designed
+to resemble footage recorded from a body-mounted camera.
+The game is known for its realistic visuals,
+lighting effects and immersive gameplay.
 </p>
 
 </div>
 
+</div>
+</div>
+
 <div class="glass section">
 
-<h2>😅 Why am I asking for support?</h2>
+<h2 class="section-title">
+😅 Why am I asking for support?
+</h2>
 
-<p>
-I'm currently a Class 11 student and don't have the budget to purchase the game on my own.
-Instead of directly asking people for money, I decided to build this project page and make the journey a little more fun.
+<p class="section-text">
 
-Every contribution, no matter how small, helps move the goal forward.
+I'm currently a Class 11 student and don't have the budget
+to purchase the game on my own.
 
-<br><br>
+Instead of directly asking people for money,
+I decided to build this project page and make the journey
+a little more fun.
 
-✅ Gaming Laptop
-
-<br>
-
-✅ RTX 4050
-
-<br>
-
-✅ Determination
-
-<br>
-
-❌ BODYCAM
+Every contribution, no matter how small,
+helps move the goal forward.
 
 </p>
+
+<div class="status-grid">
+
+<div class="glass status-card">
+
+<h3>System Status</h3>
+
+<div class="status-row">
+<span>Gaming Laptop</span>
+<span class="online">ONLINE</span>
+</div>
+
+<div class="status-row">
+<span>RTX 4050</span>
+<span class="online">ONLINE</span>
+</div>
+
+<div class="status-row">
+<span>Funds</span>
+<span>LIMITED</span>
+</div>
+
+<div class="status-row">
+<span>BODYCAM</span>
+<span class="locked">LOCKED</span>
+</div>
+
+</div>
+
+<div class="glass status-card">
+
+<h3>Launch Timeline</h3>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<div class="dot"></div>
+Fundraising
+</div>
+
+<div class="timeline-item">
+<div class="dot"></div>
+Purchase
+</div>
+
+<div class="timeline-item">
+<div class="dot"></div>
+Installation
+</div>
+
+<div class="timeline-item">
+<div class="dot"></div>
+Tactical Greatness
+</div>
+
+</div>
+
+</div>
+
+</div>
 
 </div>
 
 <div class="glass section qr-box">
 
-<h2>📱 Support the Project</h2>
+<h2 class="section-title">
+📱 Support The Project
+</h2>
 
-<p style="margin-bottom:30px;">
-Scan the QR code below if you'd like to contribute.
+<p class="section-text" style="margin-bottom:30px;">
+Every contribution helps move the mission forward.
 </p>
 
-<div class="qr-placeholder">
+<div class="qr-pedestal">
 
-<img src="qr.jpeg"
-     style="width:280px;
-     border-radius:30px;
-     box-shadow:0 20px 60px rgba(0,0,0,.12);">
+<img
+src="qr.png.jpeg"
+style="
+width:320px;
+max-width:100%;
+border-radius:22px;
+display:block;
+">
+
 </div>
+
+<p style="margin-top:25px;">
+Scan the QR code to contribute 🚀
+</p>
 
 </div>
 
 <div class="glass section">
 
-<h2>❤️ Thank You</h2>
+<h2 class="section-title">
+❤️ Thank You
+</h2>
 
-<p>
-Whether you contribute or simply visited this page, thank you for taking the time to support Project BODYCAM.
+<p class="section-text">
 
-Your encouragement means a lot and every bit of support helps bring this goal closer to completion.
+Whether you contribute or simply visited this page,
+thank you for taking the time to support Project BODYCAM.
+
+Every visit, every scan and every contribution helps.
+
 </p>
+
+<button
+class="fun-button"
+onclick="showEasterEgg()">
+
+🕵️ Developer Notes
+
+</button>
 
 </div>
 
 <div class="footer">
 
-PROJECT BODYCAM
+<div>
+Designed with excessive ambition
+and insufficient funds.
+</div>
 
+<div class="signature">
+Project BODYCAM
 </div>
 
 </div>
+<script>
+
+function toggleBodycam(){
+
+document
+.getElementById("bodycamInfo")
+.classList
+.toggle("open");
+
+}
+
+function showEasterEgg(){
+
+alert(
+"EMERGENCY REPORT\n\n" +
+"A Class 11 student was observed " +
+"repeatedly refreshing Steam despite " +
+"having insufficient funds.\n\n" +
+"Current Risk Level: CRITICAL 🚨"
+);
+
+}
+
+</script>
 
 </body>
 </html>
