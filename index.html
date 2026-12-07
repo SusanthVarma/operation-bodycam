@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 
 <title>Project BODYCAM</title>
 
@@ -12,134 +12,202 @@
 margin:0;
 padding:0;
 box-sizing:border-box;
-font-family:Inter,Arial,sans-serif;
+font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;
 }
 
 body{
+overflow-x:hidden;
+color:#111827;
 background:
-linear-gradient(135deg,#0f172a,#020617);
-color:white;
+radial-gradient(circle at 15% 20%, rgba(255,182,193,.8), transparent 25%),
+radial-gradient(circle at 80% 20%, rgba(147,197,253,.8), transparent 30%),
+radial-gradient(circle at 50% 85%, rgba(196,181,253,.7), transparent 30%),
+#f8fafc;
 min-height:100vh;
 }
 
+.bg-blur{
+position:fixed;
+inset:0;
+backdrop-filter:saturate(130%);
+z-index:-2;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:40px 20px 100px;
+}
+
 .hero{
-padding:80px 20px;
+min-height:90vh;
+display:flex;
+align-items:center;
+justify-content:center;
 text-align:center;
 }
 
+.hero-content{
+max-width:900px;
+}
+
 .hero h1{
-font-size:clamp(2.5rem,5vw,5rem);
-background:linear-gradient(90deg,#60a5fa,#22c55e);
+font-size:clamp(4rem,10vw,8rem);
+font-weight:800;
+letter-spacing:-6px;
+line-height:.9;
+}
+
+.gradient{
+background:linear-gradient(
+135deg,
+#8b5cf6,
+#3b82f6,
+#ec4899
+);
 -webkit-background-clip:text;
 -webkit-text-fill-color:transparent;
 }
 
-.hero p{
-max-width:700px;
-margin:20px auto;
-font-size:1.1rem;
+.subtitle{
+margin-top:30px;
+font-size:1.2rem;
 line-height:1.8;
-opacity:.85;
+color:#475569;
 }
 
-.container{
-max-width:1100px;
+.glass{
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(40px) saturate(180%);
+-webkit-backdrop-filter:blur(40px) saturate(180%);
+
+border:1px solid rgba(255,255,255,.35);
+
+box-shadow:
+0 30px 80px rgba(0,0,0,.08),
+inset 0 1px 0 rgba(255,255,255,.45);
+
+border-radius:40px;
+}
+
+.goal-card{
+
+padding:40px;
 margin:auto;
-padding:20px;
-}
+max-width:850px;
 
-.card{
-background:rgba(255,255,255,0.05);
-backdrop-filter:blur(20px);
-border:1px solid rgba(255,255,255,0.08);
-border-radius:25px;
-padding:35px;
-margin-bottom:25px;
+transform:translateY(-60px);
+
 }
 
 .amount{
-font-size:3rem;
-font-weight:700;
+font-size:4rem;
+font-weight:800;
 }
 
-.goal{
-opacity:.7;
-margin-bottom:20px;
+.goal-text{
+margin-top:10px;
+color:#64748b;
 }
 
 .progress{
-height:22px;
-background:#1e293b;
-border-radius:20px;
+height:16px;
+margin-top:30px;
+background:rgba(255,255,255,.3);
+border-radius:999px;
 overflow:hidden;
 }
 
-.progress-bar{
-height:100%;
+.progress-fill{
 width:0%;
-background:linear-gradient(90deg,#22c55e,#4ade80);
+height:100%;
+background:
+linear-gradient(
+90deg,
+#8b5cf6,
+#3b82f6,
+#ec4899
+);
+border-radius:999px;
 }
 
 .stats{
 display:grid;
 grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
 gap:15px;
-margin-top:25px;
+margin-top:30px;
 }
 
 .stat{
-background:#111827;
 padding:20px;
-border-radius:15px;
 text-align:center;
 }
 
 .stat h3{
-font-size:1.8rem;
-color:#60a5fa;
-}
-
-.section-title{
-font-size:1.8rem;
-margin-bottom:15px;
-color:#60a5fa;
-}
-
-.tiers{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:20px;
-}
-
-.tier{
-background:#111827;
-padding:25px;
-border-radius:20px;
-border:1px solid rgba(255,255,255,.08);
-}
-
-.tier h3{
-margin-bottom:10px;
-}
-
-.tier-price{
 font-size:2rem;
-color:#22c55e;
-margin-bottom:10px;
+margin-bottom:5px;
+}
+
+.section{
+margin-top:40px;
+padding:40px;
+}
+
+.section h2{
+font-size:2.2rem;
+margin-bottom:20px;
+}
+
+.section p{
+line-height:1.9;
+color:#374151;
+font-size:1.05rem;
+}
+
+.qr-box{
+text-align:center;
+padding:50px;
+}
+
+.qr-placeholder{
+
+width:250px;
+height:250px;
+
+margin:auto;
+
+border-radius:30px;
+
+background:
+rgba(255,255,255,.2);
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+font-weight:600;
+color:#64748b;
+
+border:
+2px dashed rgba(0,0,0,.15);
+
 }
 
 .footer{
 text-align:center;
-padding:40px;
-opacity:.7;
+margin-top:60px;
+color:#64748b;
+padding-bottom:50px;
 }
 
-.badge{
+.support-tag{
 display:inline-block;
-padding:8px 15px;
-background:#2563eb;
-border-radius:50px;
-margin-top:15px;
+padding:14px 28px;
+border-radius:999px;
+background:rgba(255,255,255,.4);
+backdrop-filter:blur(20px);
+font-weight:600;
+margin-top:25px;
 }
 
 </style>
@@ -147,148 +215,141 @@ margin-top:15px;
 
 <body>
 
-<section class="hero">
-<h1>PROJECT BODYCAM</h1>
-
-<p>
-A highly advanced financial initiative dedicated to helping one gaming enthusiast acquire
-BODYCAM, a cutting-edge realistic simulation game known for its near-photorealistic visuals
-and immersive first-person experience.
-</p>
-
-<div class="badge">
-🎮 Community Goal: ₹1500
-</div>
-</section>
+<div class="bg-blur"></div>
 
 <div class="container">
 
-<div class="card">
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>
+PROJECT<br>
+<span class="gradient">BODYCAM</span>
+</h1>
+
+<p class="subtitle">
+A community-powered mission to unlock one of the most immersive gaming experiences available today.
+</p>
+
+<div class="support-tag">
+🎮 Goal: ₹1500
+</div>
+
+</div>
+
+</section>
+
+<div class="glass goal-card">
 
 <div class="amount">
 ₹0
 </div>
 
-<div class="goal">
+<div class="goal-text">
 Raised of ₹1500 Goal
 </div>
 
 <div class="progress">
-<div class="progress-bar"></div>
+<div class="progress-fill"></div>
 </div>
 
 <div class="stats">
 
-<div class="stat">
+<div class="glass stat">
 <h3>0%</h3>
 <p>Funded</p>
 </div>
 
-<div class="stat">
+<div class="glass stat">
 <h3>₹1500</h3>
 <p>Remaining</p>
 </div>
 
-<div class="stat">
+<div class="glass stat">
 <h3>∞</h3>
-<p>Dreams</p>
+<p>Hope</p>
 </div>
 
 </div>
 
 </div>
 
-<div class="card">
+<div class="glass section">
 
-<h2 class="section-title">
-📖 What Is BODYCAM?
-</h2>
-
-<p style="line-height:1.9;">
-BODYCAM is a modern PC game famous for its realistic graphics and camera effects.
-The game is designed to look similar to real-world footage recorded from a body-mounted camera,
-creating one of the most immersive gaming experiences available today.
-</p>
-
-</div>
-
-<div class="card">
-
-<h2 class="section-title">
-😂 Why Am I Raising Funds?
-</h2>
-
-<p style="line-height:1.9;">
-
-Instead of repeatedly explaining to family members why buying "just one more game"
-is apparently essential for human survival, I created this page.
-
-Contributions are completely optional, but greatly appreciated by both
-the gamer and the RTX 4050 that currently sits unused without BODYCAM.
-</p>
-
-</div>
-
-<div class="card">
-
-<h2 class="section-title">
-🏆 Support Levels
-</h2>
-
-<div class="tiers">
-
-<div class="tier">
-<h3>Supporter</h3>
-<div class="tier-price">₹50+</div>
-<p>Official supporter of Project BODYCAM.</p>
-</div>
-
-<div class="tier">
-<h3>VIP Supporter</h3>
-<div class="tier-price">₹100+</div>
-<p>High-ranking investor in gaming technology.</p>
-</div>
-
-<div class="tier">
-<h3>Major Sponsor</h3>
-<div class="tier-price">₹500+</div>
-<p>Single-handedly carrying the mission.</p>
-</div>
-
-</div>
-
-</div>
-
-<div class="card">
-
-<h2 class="section-title">
-📱 UPI Donation
-</h2>
+<h2>🎥 What is BODYCAM?</h2>
 
 <p>
-Add your UPI ID or UPI QR Code here.
+BODYCAM is a highly realistic first-person PC game designed to resemble footage recorded from a body-mounted camera.
+The game is known for its advanced lighting, realistic graphics and immersive visual style, making it one of the most visually impressive gaming experiences currently available.
 </p>
 
-<br>
+</div>
+
+<div class="glass section">
+
+<h2>😅 Why am I asking for support?</h2>
 
 <p>
-Current Equipment:
+I'm currently a Class 11 student and don't have the budget to purchase the game on my own.
+Instead of directly asking people for money, I decided to build this project page and make the journey a little more fun.
+
+Every contribution, no matter how small, helps move the goal forward.
+
 <br><br>
+
 ✅ Gaming Laptop
+
 <br>
+
 ✅ RTX 4050
+
 <br>
+
 ✅ Determination
+
 <br>
+
 ❌ BODYCAM
+
 </p>
 
 </div>
+
+<div class="glass section qr-box">
+
+<h2>📱 Support the Project</h2>
+
+<p style="margin-bottom:30px;">
+Scan the QR code below if you'd like to contribute.
+</p>
+
+<div class="qr-placeholder">
+
+<img src="qr.png" width="250" style="border-radius:25px;">
+
+</div>
+
+</div>
+
+<div class="glass section">
+
+<h2>❤️ Thank You</h2>
+
+<p>
+Whether you contribute or simply visited this page, thank you for taking the time to support Project BODYCAM.
+
+Your encouragement means a lot and every bit of support helps bring this goal closer to completion.
+</p>
 
 </div>
 
 <div class="footer">
-Project BODYCAM © 2026
+
+PROJECT BODYCAM
+
+</div>
+
 </div>
 
 </body>
